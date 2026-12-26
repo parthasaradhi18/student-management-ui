@@ -1,0 +1,182 @@
+<div class="container">
+
+  <h2>Student List</h2>
+
+  <!-- Student Statistics -->
+  <div class="stats-container">
+
+    <div class="stat-card">
+      <h3>Total Students</h3>
+      <p>{{ totalStudents }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total Courses</h3>
+      <p>{{ totalCourses }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Average Age</h3>
+      <p>{{ averageAge }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Unique Emails</h3>
+      <p>{{ uniqueEmails }}</p>
+    </div>
+
+  </div>
+
+  <!-- Export Students Button -->
+  <button
+    type="button"
+    class="export-btn"
+    (click)="exportStudents()">
+    Export Students CSV
+  </button>
+
+  <!-- Import Students CSV -->
+  <div class="import-section">
+
+    <label for="csvFile" class="import-btn">
+      Import Students CSV
+    </label>
+
+    <input
+      type="file"
+      id="csvFile"
+      accept=".csv"
+      (change)="importStudentsFromCsv($event)"
+      hidden
+    >
+
+  </div>
+
+  <!-- Print Button -->
+  <button
+    type="button"
+    class="print-btn"
+    (click)="printStudents()">
+    Print Student List
+  </button>
+
+  <!-- Total Students -->
+  <p class="total-count">
+    Total Students: {{ students.length }}
+  </p>
+
+  <!-- Search Box -->
+  <input
+    type="text"
+    placeholder="Search by name, email or course"
+    [(ngModel)]="searchText"
+    (input)="searchStudents()"
+  >
+
+  <!-- Clear Search Button -->
+  <button
+    type="button"
+    *ngIf="searchText"
+    (click)="clearSearch()">
+    Clear Search
+  </button>
+
+  <!-- Sorting Dropdown -->
+  <select
+    [(ngModel)]="sortOption"
+    (change)="sortStudents()">
+
+    <option value="">Sort Students</option>
+    <option value="nameAsc">Name (A-Z)</option>
+    <option value="nameDesc">Name (Z-A)</option>
+    <option value="ageAsc">Age (Low to High)</option>
+    <option value="ageDesc">Age (High to Low)</option>
+    <option value="courseAsc">Course (A-Z)</option>
+
+  </select>
+
+  <!-- Page Size Dropdown -->
+  <label for="pageSize">Students per page:</label>
+
+  <select
+    id="pageSize"
+    [(ngModel)]="pageSize"
+    (change)="changePageSize()">
+
+    <option [ngValue]="5">5</option>
+    <option [ngValue]="10">10</option>
+    <option [ngValue]="20">20</option>
+
+  </select>
+
+  <!-- Student Table -->
+  <table *ngIf="students.length > 0">
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Age</th>
+        <th class="no-print">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let student of paginatedStudents">
+
+        <td>{{ student.id }}</td>
+        <td>{{ student.fullName }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.course }}</td>
+        <td>{{ student.age }}</td>
+
+        <td class="no-print">
+
+          <button (click)="editStudent(student.id)">
+            Edit
+          </button>
+
+          <button (click)="deleteStudent(student.id)">
+            Delete
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+  <!-- Empty State -->
+  <p *ngIf="students.length === 0">
+    No students found.
+  </p>
+
+  <!-- Pagination Controls -->
+  <div class="pagination" *ngIf="totalPages > 1">
+
+    <button
+      type="button"
+      (click)="changePage(currentPage - 1)"
+      [disabled]="currentPage === 1">
+      Previous
+    </button>
+
+    <span>
+      Page {{ currentPage }} of {{ totalPages }}
+    </span>
+
+    <button
+      type="button"
+      (click)="changePage(currentPage + 1)"
+      [disabled]="currentPage === totalPages">
+      Next
+    </button>
+
+  </div>
+
+</div>

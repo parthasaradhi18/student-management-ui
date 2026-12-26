@@ -1,0 +1,87 @@
+<div class="dashboard">
+
+  <header>
+    <h1>Student Management System</h1>
+    <p>Manage your student records easily</p>
+  </header>
+
+  <div class="dashboard-content">
+
+    <!-- Dashboard Statistics -->
+    <div class="statistics">
+
+      <div class="stat-card">
+        <h3>Total Students</h3>
+        <h2>{{ totalStudents }}</h2>
+      </div>
+
+      <div class="stat-card">
+        <h3>Total Courses</h3>
+        <h2>{{ totalCourses }}</h2>
+      </div>
+
+      <div class="stat-card">
+        <h3>Average Age</h3>
+        <h2>{{ averageAge }}</h2>
+      </div>
+
+    </div>
+    <!-- Course-wise Statistics -->
+<div class="course-section">
+
+  <h2>Course-wise Student Statistics</h2>
+
+  <table *ngIf="courseStats.length > 0">
+
+    <thead>
+      <tr>
+        <th>Course Name</th>
+        <th>Total Students</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of courseStats">
+        <td>{{ item.course }}</td>
+        <td>{{ item.count }}</td>
+      </tr>
+    </tbody>
+
+  </table>
+
+  <p *ngIf="courseStats.length === 0">
+    No course records available.
+  </p>
+
+</div>
+
+<!-- Student Distribution Chart -->
+<div class="chart-section">
+
+  <h2>Student Distribution by Course</h2>
+
+  <div class="chart-container">
+    <canvas #courseChart></canvas>
+  </div>
+
+</div>
+    <div class="card">
+      <h2>Student Management</h2>
+      <p>Manage student information and records.</p>
+    </div>
+
+    <div class="actions">
+
+      <button routerLink="/add-student">
+        Add Student
+      </button>
+
+      <button routerLink="/students">
+        View Students
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

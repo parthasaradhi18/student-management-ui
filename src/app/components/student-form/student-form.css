@@ -1,0 +1,99 @@
+/* Main Form Container */
+.form-container {
+  width: 450px;
+  max-width: calc(100% - 40px);
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+/* Heading */
+h2 {
+  text-align: center;
+  color: #2563eb;
+  margin-bottom: 25px;
+  font-size: 25px;
+}
+
+/* Form Groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #334155;
+}
+
+/* Input Fields */
+input {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* Input Focus */
+input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 5px rgba(37, 99, 235, 0.2);
+}
+
+/* Validation Messages */
+small {
+  color: #dc2626;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+/* Button Hover */
+button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+/* Disabled Button */
+button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Cancel Button */
+button[type="button"] {
+  background-color: #64748b;
+}
+
+button[type="button"]:hover {
+  background-color: #475569;
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+  .form-container {
+    width: auto;
+    margin: 20px;
+    padding: 20px;
+  }
+}
